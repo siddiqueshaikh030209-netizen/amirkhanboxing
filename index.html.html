@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amir Khan Academy | Bolton's Premier Boxing Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0A0A0A;
+    --green-dark: #0F5132;
+    --green: #22C55E;
+    --green-light: #86EFAC;
+    --white: #FFFFFF;
+    --gray: #9CA3AF;
+    --gray-light: #F3F4F6;
+    --gray-dark: #1F2937;
+    --card-bg: #111111;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* UTILITY */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 16px; display: block;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1; color: var(--white); margin-bottom: 20px;
+  }
+  .section-title span { color: var(--green); }
+  .section-sub {
+    font-size: 17px; color: var(--gray);
+    line-height: 1.7; max-width: 560px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--green); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; padding: 16px 32px;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: all 0.2s; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; padding: 14px 32px;
+    border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+  .green-line {
+    width: 48px; height: 3px; background: var(--green);
+    margin-bottom: 24px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 24px;
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; color: var(--white);
+    text-decoration: none; letter-spacing: 1px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo .logo-badge {
+    width: 36px; height: 36px; background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--black);
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gray);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; background: var(--green);
+    color: var(--black); border: none; padding: 10px 24px;
+    cursor: pointer; text-decoration: none; transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  }
+  .nav-cta:hover { background: var(--green-light); }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--white); transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none; position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: rgba(10,10,10,0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 24px; z-index: 999;
+    flex-direction: column; gap: 0;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gray);
+    text-decoration: none; padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--green); }
+  .mobile-menu .mob-cta {
+    margin-top: 20px; text-align: center;
+    background: var(--green); color: var(--black);
+    padding: 16px; display: block;
+    font-size: 15px; font-weight: 800; border: none;
+  }
+
+  /* HERO */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0A0A0A 0%, #0F1A14 40%, #0A0A0A 100%);
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 60L60 0M-15 15L15-15M45 75L75 45' stroke='%2322C55E' stroke-width='0.3' opacity='0.06'/%3E%3C/svg%3E");
+  }
+  .hero-glow {
+    position: absolute; right: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(34,197,94,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-ring {
+    position: absolute; right: 60px; top: 50%;
+    transform: translateY(-50%);
+    width: 500px; height: 500px;
+    border: 1px solid rgba(34,197,94,0.15);
+    border-radius: 50%;
+  }
+  .hero-ring::after {
+    content: ''; position: absolute;
+    inset: 40px;
+    border: 1px solid rgba(34,197,94,0.08);
+    border-radius: 50%;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding-top: 100px; padding-bottom: 60px;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    padding: 8px 16px; margin-bottom: 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--green);
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--green); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 120px);
+    line-height: 0.95; color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-h1 .accent { color: var(--green); }
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--gray); line-height: 1.7;
+    max-width: 520px; margin: 24px 0 40px;
+  }
+  .hero-btns {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    align-items: center; margin-bottom: 56px;
+  }
+  .hero-phone {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--gray); font-size: 15px;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .hero-phone:hover { color: var(--green); }
+  .hero-phone .phone-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+  }
+  .hero-stat {
+    padding-right: 40px; margin-right: 40px;
+    border-right: 1px solid var(--border);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; color: var(--green); line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: 13px; color: var(--gray);
+    text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
+  }
+  .scroll-indicator {
+    position: absolute; bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8px; color: var(--gray); font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    font-family: 'Barlow Condensed', sans-serif;
+    animation: bounce 2s infinite;
+  }
+  .scroll-indicator .arrow { font-size: 20px; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* TICKER */
+  .ticker {
+    background: var(--green); padding: 14px 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex; gap: 0;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; color: var(--black);
+    padding: 0 32px; letter-spacing: 2px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .ticker-dot { width: 6px; height: 6px; background: var(--black); border-radius: 50%; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SOCIAL PROOF */
+  #social-proof { padding: 100px 0; background: var(--black); }
+  .proof-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px; margin-top: 56px;
+  }
+  .proof-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .proof-card::before {
+    content: '"';
+    position: absolute; top: -10px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px; color: var(--green);
+    opacity: 0.07; line-height: 1; pointer-events: none;
+  }
+  .proof-card:hover { border-color: rgba(34,197,94,0.3); }
+  .stars { color: var(--green); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+  .proof-text {
+    font-size: 15px; color: #D1D5DB;
+    line-height: 1.7; margin-bottom: 24px;
+    font-style: italic;
+  }
+  .proof-author { display: flex; align-items: center; gap: 12px; }
+  .proof-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px; color: var(--green);
+  }
+  .proof-name { font-weight: 700; font-size: 14px; }
+  .proof-role { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .google-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(34,197,94,0.08);
+    border: 1px solid rgba(34,197,94,0.2);
+    padding: 6px 14px; margin-top: 12px;
+    font-size: 12px; color: var(--green);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; letter-spacing: 1px;
+  }
+
+  /* WHY CHOOSE */
+  #why { padding: 100px 0; background: #0D0D0D; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px; margin-top: 56px;
+    border: 2px solid var(--green-dark);
+  }
+  .why-card {
+    background: var(--black); padding: 36px 32px;
+    border: 1px solid var(--border);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .why-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    height: 3px; width: 0;
+    background: var(--green);
+    transition: width 0.4s;
+  }
+  .why-card:hover::after { width: 100%; }
+  .why-card:hover { background: #121212; }
+  .why-icon {
+    width: 52px; height: 52px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 20px;
+  }
+  .why-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; margin-bottom: 10px; letter-spacing: 1px;
+  }
+  .why-desc { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+  /* PROGRAMS */
+  #programs { padding: 100px 0; background: var(--black); }
+  .programs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .program-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    overflow: hidden; transition: all 0.3s;
+    cursor: pointer;
+  }
+  .program-card:hover { border-color: var(--green); transform: translateY(-4px); }
+  .program-img {
+    height: 200px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .program-img .img-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.4s;
+  }
+  .program-card:hover .img-bg { transform: scale(1.05); }
+  .program-img .prog-icon {
+    position: relative; z-index: 1;
+    font-size: 64px; filter: drop-shadow(0 0 30px rgba(34,197,94,0.4));
+  }
+  .program-tag {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--green); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 800; letter-spacing: 2px;
+    padding: 4px 10px; text-transform: uppercase;
+  }
+  .program-body { padding: 28px; }
+  .program-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; margin-bottom: 10px; letter-spacing: 1px;
+  }
+  .program-desc { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+  .program-benefits { list-style: none; margin-bottom: 24px; }
+  .program-benefits li {
+    font-size: 13px; color: #D1D5DB;
+    padding: 5px 0; display: flex; align-items: center; gap: 8px;
+  }
+  .program-benefits li::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--green); border-radius: 50%; flex-shrink: 0;
+  }
+  .program-cta {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--green);
+    background: none; border: none; cursor: pointer;
+    padding: 0; transition: gap 0.2s;
+  }
+  .program-cta:hover { gap: 14px; }
+
+  /* TRANSFORMATIONS */
+  #transformations { padding: 100px 0; background: #0D0D0D; }
+  .transform-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 56px;
+  }
+  .transform-card {
+    background: var(--black);
+    border: 1px solid var(--border);
+    padding: 32px; position: relative;
+    transition: border-color 0.3s;
+  }
+  .transform-card:hover { border-color: rgba(34,197,94,0.3); }
+  .transform-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; color: var(--green);
+    opacity: 0.2; line-height: 1; margin-bottom: -10px;
+  }
+  .transform-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; margin-bottom: 12px; color: var(--white);
+  }
+  .transform-story { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+  .transform-person {
+    font-size: 13px; color: var(--green);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; letter-spacing: 1px;
+  }
+
+  /* SCHEDULE */
+  #schedule { padding: 100px 0; background: var(--black); }
+  .schedule-table-wrap { margin-top: 56px; overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    min-width: 600px;
+  }
+  thead tr { background: var(--green); }
+  thead th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--black);
+    padding: 16px 20px; text-align: left;
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  tbody tr:hover { background: rgba(34,197,94,0.05); }
+  tbody td {
+    padding: 16px 20px; font-size: 14px; color: #D1D5DB;
+  }
+  tbody td:first-child {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 16px; color: var(--white);
+  }
+  .time-badge {
+    display: inline-block;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.2);
+    color: var(--green); padding: 3px 10px;
+    font-size: 12px; font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px;
+  }
+  .schedule-cta-wrap { margin-top: 48px; text-align: center; }
+
+  /* PRICING */
+  #pricing { padding: 100px 0; background: #0D0D0D; }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .price-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 36px 28px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .price-card.featured {
+    border-color: var(--green);
+    background: linear-gradient(135deg, #0F1A14, #111111);
+  }
+  .price-card:hover { transform: translateY(-4px); }
+  .price-popular {
+    position: absolute; top: 20px; right: -28px;
+    background: var(--green); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    padding: 5px 40px; transform: rotate(35deg);
+    text-transform: uppercase;
+  }
+  .price-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 16px;
+  }
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; line-height: 1; color: var(--white);
+    margin-bottom: 6px;
+  }
+  .price-period { font-size: 13px; color: var(--gray); margin-bottom: 28px; }
+  .price-features { list-style: none; margin-bottom: 32px; }
+  .price-features li {
+    font-size: 14px; color: #D1D5DB;
+    padding: 8px 0; display: flex;
+    align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .price-features li .check { color: var(--green); font-weight: 700; }
+
+  /* FREE TRIAL FORM */
+  #free-trial {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #0A0F0C, #0A0A0A);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  #free-trial::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 60L60 0M-15 15L15-15M45 75L75 45' stroke='%2322C55E' stroke-width='0.3' opacity='0.05'/%3E%3C/svg%3E");
+  }
+  .trial-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .trial-form-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(34,197,94,0.2);
+    padding: 48px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 14px 16px;
+    font-size: 15px; font-family: 'Barlow', sans-serif;
+    transition: border-color 0.2s; outline: none;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--green);
+  }
+  .form-group select option { background: var(--black); color: var(--white); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .trial-submit {
+    width: 100%; padding: 18px;
+    font-size: 16px; font-weight: 800;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 3px; text-transform: uppercase;
+    cursor: pointer; background: var(--green); color: var(--black);
+    border: none; margin-top: 8px; transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .trial-submit:hover { background: var(--green-light); }
+  .success-msg {
+    display: none; text-align: center; padding: 32px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid var(--green);
+    margin-top: 20px;
+  }
+  .success-msg h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--green); margin-bottom: 8px;
+  }
+  .success-msg p { color: var(--gray); font-size: 14px; }
+
+  /* LEAD MAGNET */
+  #lead-magnet { padding: 80px 0; background: #0D0D0D; }
+  .lead-inner {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 56px; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center;
+  }
+  .lead-form { display: flex; flex-direction: column; gap: 16px; }
+  .lead-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 14px 16px;
+    font-size: 15px; font-family: 'Barlow', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .lead-input:focus { border-color: var(--green); }
+  .lead-input::placeholder { color: rgba(255,255,255,0.3); }
+
+  /* FAQ */
+  #faq { padding: 100px 0; background: var(--black); }
+  .faq-list { margin-top: 56px; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; background: none; border: none;
+    text-align: left; padding: 24px 0;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; color: var(--white);
+    font-family: 'Barlow', sans-serif; font-size: 17px;
+    font-weight: 600; transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--green); }
+  .faq-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border: 1px solid rgba(34,197,94,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green); font-size: 18px; font-weight: 300;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 24px; }
+  .faq-a p { color: var(--gray); font-size: 15px; line-height: 1.8; }
+
+  /* CONTACT */
+  #contact { padding: 100px 0; background: #0D0D0D; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 60px; margin-top: 56px; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+  .contact-item:hover { border-color: rgba(34,197,94,0.3); }
+  .contact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(34,197,94,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; border: 1px solid rgba(34,197,94,0.2);
+  }
+  .contact-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--green); margin-bottom: 4px;
+  }
+  .contact-val { font-size: 15px; color: var(--white); line-height: 1.5; }
+  .contact-form {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 40px;
+  }
+  .contact-form h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; margin-bottom: 28px; letter-spacing: 1px;
+  }
+  .contact-form textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 14px 16px;
+    font-size: 15px; font-family: 'Barlow', sans-serif;
+    outline: none; transition: border-color 0.2s;
+    resize: vertical; min-height: 100px;
+  }
+  .contact-form textarea:focus { border-color: var(--green); }
+  .map-embed {
+    margin-top: 24px;
+    border: 1px solid var(--border); overflow: hidden;
+    height: 220px; background: #0F1A14;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; letter-spacing: 2px; color: var(--green);
+    text-transform: uppercase; cursor: pointer;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .map-embed:hover { background: rgba(34,197,94,0.08); }
+
+  /* HOURS */
+  .hours-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-top: 8px;
+  }
+  .hour-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--gray); padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .hour-row .day { color: var(--white); font-weight: 600; }
+  .hour-row .time { color: var(--green); }
+
+  /* FOOTER */
+  footer {
+    background: #050505;
+    border-top: 1px solid var(--border);
+    padding: 60px 0 32px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 48px;
+  }
+  .footer-brand .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--white); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .footer-brand p { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+  .footer-h {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 14px; color: var(--gray);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p { font-size: 13px; color: var(--gray); }
+  .footer-cta-strip {
+    background: var(--green); padding: 28px 0;
+    text-align: center;
+  }
+  .footer-cta-strip p {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--black); letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .trial-inner { grid-template-columns: 1fr; gap: 40px; }
+    .lead-inner { grid-template-columns: 1fr; gap: 32px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 16px; }
+    .hero-stat { padding-right: 20px; margin-right: 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .trial-form-box { padding: 28px 20px; }
+    .lead-inner { padding: 32px 20px; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .hero-stats { flex-direction: column; gap: 16px; }
+    .hero-stat { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 16px; padding-right: 0; margin-right: 0; }
+    .hero-stat:last-child { border-bottom: none; }
+  }
+
+  /* SECTION DIVIDER */
+  .divider {
+    height: 1px; background: linear-gradient(90deg, transparent, var(--green-dark), transparent);
+    margin: 0;
+  }
+
+  /* STICKY CTA BAR */
+  .sticky-cta {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--green); padding: 14px 24px;
+    display: none; align-items: center; justify-content: center;
+    gap: 16px; z-index: 800;
+    transform: translateY(100%); transition: transform 0.3s;
+  }
+  .sticky-cta.visible { transform: translateY(0); }
+  .sticky-cta p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700; letter-spacing: 1px;
+    color: var(--black);
+  }
+  .sticky-cta a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--black);
+    background: rgba(0,0,0,0.15); padding: 8px 20px;
+    text-decoration: none; border: 1.5px solid rgba(0,0,0,0.3);
+    transition: background 0.2s;
+  }
+  .sticky-cta a:hover { background: rgba(0,0,0,0.25); }
+  @media (max-width: 768px) { .sticky-cta { display: flex; } }
+
+  /* FADE IN ANIMATION */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="logo-badge">AK</div>
+      AMIR KHAN ACADEMY
+    </a>
+    <ul class="nav-links">
+      <li><a href="#why">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#pricing">Membership</a></li>
+      <li><a href="#social-proof">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#free-trial" class="nav-cta">Book Free Trial</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#why" onclick="closeMob()">About</a>
+  <a href="#programs" onclick="closeMob()">Programs</a>
+  <a href="#schedule" onclick="closeMob()">Schedule</a>
+  <a href="#pricing" onclick="closeMob()">Membership</a>
+  <a href="#social-proof" onclick="closeMob()">Reviews</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="#free-trial" class="mob-cta" onclick="closeMob()">📅 Book Your Free Trial</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-ring"></div>
+  <div class="container hero-content">
+    <div class="hero-badge"><span class="dot"></span> Bolton's Premier Boxing Academy</div>
+    <h1 class="hero-h1">TRAIN LIKE<br>A <span class="accent">CHAMPION</span></h1>
+    <p class="hero-sub">Join Bolton's most trusted boxing academy. Build strength, confidence, fitness, and discipline with expert coaching — for all ages and experience levels.</p>
+    <div class="hero-btns">
+      <a href="#free-trial" class="btn-primary">🥊 Book Your Free Trial</a>
+      <a href="#programs" class="btn-secondary">View Programs →</a>
+    </div>
+    <a href="tel:+441204535332" class="hero-phone">
+      <div class="phone-icon">📞</div>
+      <span>+44 1204 535332</span>
+    </a>
+    <div class="hero-stats" style="margin-top:48px">
+      <div class="hero-stat">
+        <div class="num">500+</div>
+        <div class="lbl">Members Trained</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">10K+</div>
+        <div class="lbl">Sessions Delivered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">ALL</div>
+        <div class="lbl">Levels Welcome</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">5★</div>
+        <div class="lbl">Google Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span><span class="arrow">↓</span></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item"><span class="ticker-dot"></span> KIDS BOXING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> ADULT BOXING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> FITNESS BOXING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> COMPETITION TRAINING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> BEGINNER FRIENDLY</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> ALL LEVELS WELCOME</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> BOLTON, UK</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> BOOK YOUR FREE TRIAL</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span> KIDS BOXING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> ADULT BOXING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> FITNESS BOXING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> COMPETITION TRAINING</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> BEGINNER FRIENDLY</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> ALL LEVELS WELCOME</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> BOLTON, UK</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> BOOK YOUR FREE TRIAL</span>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF -->
+<section id="social-proof">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Member Reviews</span>
+      <div class="green-line"></div>
+      <h2 class="section-title">WHAT OUR <span>MEMBERS</span> SAY</h2>
+      <p class="section-sub">Real stories from real members. See why hundreds of Bolton residents trust us with their fitness and boxing journey.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="proof-text">"I joined with zero boxing experience and the coaches made me feel completely at ease from day one. I've lost 2 stone and gained so much confidence. Best decision I ever made."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">JM</div>
+          <div>
+            <div class="proof-name">James Mallory</div>
+            <div class="proof-role">Member since 2022</div>
+          </div>
+        </div>
+        <div class="google-badge">✓ Google Review</div>
+      </div>
+      <div class="proof-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="proof-text">"My 9-year-old has been attending kids boxing for 6 months. His discipline, focus, and confidence have completely transformed. The coaches are brilliant with the children — so patient and encouraging."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">SR</div>
+          <div>
+            <div class="proof-name">Sarah Rashid</div>
+            <div class="proof-role">Parent</div>
+          </div>
+        </div>
+        <div class="google-badge">✓ Google Review</div>
+      </div>
+      <div class="proof-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="proof-text">"Been training here for competition for 2 years. The level of coaching is genuinely world-class. I've won three regional bouts since joining. This gym is the real deal."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">TK</div>
+          <div>
+            <div class="proof-name">Tyler Khatun</div>
+            <div class="proof-role">Competition Team</div>
+          </div>
+        </div>
+        <div class="google-badge">✓ Google Review</div>
+      </div>
+      <div class="proof-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="proof-text">"The fitness boxing class is the best workout I've ever done. It's tough but fun, and every session is different. I've dropped 3 dress sizes in 4 months. The community here is amazing."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">LP</div>
+          <div>
+            <div class="proof-name">Laura Preston</div>
+            <div class="proof-role">Fitness Boxing Member</div>
+          </div>
+        </div>
+        <div class="google-badge">✓ Google Review</div>
+      </div>
+      <div class="proof-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="proof-text">"As someone in my 40s I was nervous about joining, but the beginner classes are perfectly paced. The gym has a safe, welcoming atmosphere and I leave every session feeling incredible."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">MH</div>
+          <div>
+            <div class="proof-name">Michael Harper</div>
+            <div class="proof-role">Beginner Member</div>
+          </div>
+        </div>
+        <div class="google-badge">✓ Google Review</div>
+      </div>
+      <div class="proof-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="proof-text">"My daughter used to be so shy. Since joining teen boxing she's become confident, assertive, and focused on her goals. The coaches are incredible role models. Cannot recommend enough."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">AO</div>
+          <div>
+            <div class="proof-name">Aisha Okafor</div>
+            <div class="proof-role">Parent</div>
+          </div>
+        </div>
+        <div class="google-badge">✓ Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY CHOOSE -->
+<section id="why">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Why Amir Khan Academy</span>
+      <div class="green-line"></div>
+      <h2 class="section-title">THE <span>ACADEMY</span> DIFFERENCE</h2>
+      <p class="section-sub">We're not just a gym. We're a community dedicated to producing champions — in and out of the ring.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">🥊</div>
+        <div class="why-title">Expert Coaches</div>
+        <p class="why-desc">Trained under professional boxing standards. Our coaches bring real competitive experience to every session, ensuring you get authentic, world-class instruction.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🌱</div>
+        <div class="why-title">Beginner Friendly</div>
+        <p class="why-desc">Never thrown a punch? Perfect. Our structured beginner programs ease you in at your own pace. Zero judgement, 100% support from your very first session.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">👦</div>
+        <div class="why-title">Kids Programs</div>
+        <p class="why-desc">Dedicated youth programs for ages 6–17. We teach discipline, respect, and self-confidence — skills that extend far beyond the ring into everyday life.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🏆</div>
+        <div class="why-title">Competition Training</div>
+        <p class="why-desc">Ready to compete? Our elite competition team trains seriously with structured sparring, tactical coaching, and fight preparation support.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🛡️</div>
+        <div class="why-title">Safe Environment</div>
+        <p class="why-desc">Your safety is our priority. Professional equipment, qualified coaches, strict supervision, and a culture of mutual respect make this a truly safe place to train.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🤝</div>
+        <div class="why-title">Supportive Community</div>
+        <p class="why-desc">Training here means becoming part of a family. Members support each other, celebrate wins together, and push each other to go further than they ever thought possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">What We Offer</span>
+      <div class="green-line"></div>
+      <h2 class="section-title">OUR <span>PROGRAMS</span></h2>
+      <p class="section-sub">From your child's first session to elite competition training — we have a program built for every goal.</p>
+    </div>
+    <div class="programs-grid">
+
+      <div class="program-card fade-in">
+        <div class="program-img">
+          <div class="img-bg" style="background: linear-gradient(135deg, #0F5132, #071a0e)"></div>
+          <span class="prog-icon">🥊</span>
+          <span class="program-tag">Ages 6–11</span>
+        </div>
+        <div class="program-body">
+          <div class="program-title">Kids Boxing</div>
+          <p class="program-desc">A safe, fun environment where kids build coordination, confidence, and discipline through structured boxing fundamentals.</p>
+          <ul class="program-benefits">
+            <li>Develops focus and concentration</li>
+            <li>Builds self-confidence and discipline</li>
+            <li>Fun, structured sessions</li>
+            <li>Expert youth coaches</li>
+          </ul>
+          <button class="program-cta" onclick="document.getElementById('free-trial').scrollIntoView({behavior:'smooth'})">Book Free Trial →</button>
+        </div>
+      </div>
+
+      <div class="program-card fade-in">
+        <div class="program-img">
+          <div class="img-bg" style="background: linear-gradient(135deg, #1a0f05, #2d1a00)"></div>
+          <span class="prog-icon">🧢</span>
+          <span class="program-tag">Ages 12–17</span>
+        </div>
+        <div class="program-body">
+          <div class="program-title">Teen Boxing</div>
+          <p class="program-desc">Designed for teenagers looking to channel energy positively. Develop technique, fitness, and mental resilience in a peer-led environment.</p>
+          <ul class="program-benefits">
+            <li>Builds resilience and mental strength</li>
+            <li>Peer support and positive community</li>
+            <li>Technical skill development</li>
+            <li>Pathway to competition</li>
+          </ul>
+          <button class="program-cta" onclick="document.getElementById('free-trial').scrollIntoView({behavior:'smooth'})">Book Free Trial →</button>
+        </div>
+      </div>
+
+      <div class="program-card fade-in">
+        <div class="program-img">
+          <div class="img-bg" style="background: linear-gradient(135deg, #0F5132, #0a2e1c)"></div>
+          <span class="prog-icon">💪</span>
+          <span class="program-tag">Adults</span>
+        </div>
+        <div class="program-body">
+          <div class="program-title">Adult Boxing</div>
+          <p class="program-desc">Full technical boxing training for adult members. Learn footwork, combinations, defence, and sparring in a structured, progressive program.</p>
+          <ul class="program-benefits">
+            <li>Complete boxing technique curriculum</li>
+            <li>Sparring and pad work</li>
+            <li>All fitness levels welcome</li>
+            <li>Flexible session times</li>
+          </ul>
+          <button class="program-cta" onclick="document.getElementById('free-trial').scrollIntoView({behavior:'smooth'})">Book Free Trial →</button>
+        </div>
+      </div>
+
+      <div class="program-card fade-in">
+        <div class="program-img">
+          <div class="img-bg" style="background: linear-gradient(135deg, #1a0f00, #0d0d0d)"></div>
+          <span class="prog-icon">🌟</span>
+          <span class="program-tag">No Experience</span>
+        </div>
+        <div class="program-body">
+          <div class="program-title">Beginner Boxing</div>
+          <p class="program-desc">Never boxed before? This is your starting point. A friendly, step-by-step introduction to the sport with zero pressure or expectation.</p>
+          <ul class="program-benefits">
+            <li>No experience required</li>
+            <li>Patient, supportive coaching</li>
+            <li>Small group sessions</li>
+            <li>Build foundations correctly</li>
+          </ul>
+          <button class="program-cta" onclick="document.getElementById('free-trial').scrollIntoView({behavior:'smooth'})">Book Free Trial →</button>
+        </div>
+      </div>
+
+      <div class="program-card fade-in">
+        <div class="program-img">
+          <div class="img-bg" style="background: linear-gradient(135deg, #0a1f0f, #050d07)"></div>
+          <span class="prog-icon">🔥</span>
+          <span class="program-tag">All Levels</span>
+        </div>
+        <div class="program-body">
+          <div class="program-title">Fitness Boxing</div>
+          <p class="program-desc">High-energy boxing-inspired fitness classes. Burn calories, build strength, and get in the best shape of your life — no sparring required.</p>
+          <ul class="program-benefits">
+            <li>High-intensity cardio workout</li>
+            <li>Full body toning and conditioning</li>
+            <li>Stress-busting sessions</li>
+            <li>Fun, motivating group format</li>
+          </ul>
+          <button class="program-cta" onclick="document.getElementById('free-trial').scrollIntoView({behavior:'smooth'})">Book Free Trial →</button>
+        </div>
+      </div>
+
+      <div class="program-card fade-in">
+        <div class="program-img">
+          <div class="img-bg" style="background: linear-gradient(135deg, #1a0000, #0d0500)"></div>
+          <span class="prog-icon">🏅</span>
+          <span class="program-tag">Elite</span>
+        </div>
+        <div class="program-body">
+          <div class="program-title">Competition Team</div>
+          <p class="program-desc">Elite training for serious competitive boxers. Structured fight preparation, advanced tactics, sparring, and full event support from our coaching staff.</p>
+          <ul class="program-benefits">
+            <li>Regional and national competition support</li>
+            <li>Tactical fight preparation</li>
+            <li>Advanced sparring sessions</li>
+            <li>Professional coaching team</li>
+          </ul>
+          <button class="program-cta" onclick="document.getElementById('free-trial').scrollIntoView({behavior:'smooth'})">Apply to Join →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRANSFORMATIONS -->
+<section id="transformations">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Member Stories</span>
+      <div class="green-line"></div>
+      <h2 class="section-title">REAL <span>TRANSFORMATIONS</span></h2>
+      <p class="section-sub">These aren't just fitness results. These are life changes. Here's what our members have achieved.</p>
+    </div>
+    <div class="transform-grid">
+      <div class="transform-card fade-in">
+        <div class="transform-num">01</div>
+        <div class="transform-title">Lost 3 Stone</div>
+        <p class="transform-story">After two years of struggling with his weight, Mark joined our fitness boxing program and within 6 months had dropped 3 stone. "I didn't even feel like I was exercising — it was just fun every session," he said.</p>
+        <span class="transform-person">— Mark D., Fitness Boxing</span>
+      </div>
+      <div class="transform-card fade-in">
+        <div class="transform-num">02</div>
+        <div class="transform-title">Shy to Self-Assured</div>
+        <p class="transform-story">Priya joined our kids program at age 8 barely able to speak to strangers. At 11, she stood up to give a speech at school. Her mum credits Amir Khan Academy entirely for the transformation.</p>
+        <span class="transform-person">— Priya M., Kids Boxing</span>
+      </div>
+      <div class="transform-card fade-in">
+        <div class="transform-num">03</div>
+        <div class="transform-title">Regional Champion</div>
+        <p class="transform-story">Jake came to us with raw talent but no discipline. Two years of competition training later, he won his regional amateur title and is now eyeing national honours.</p>
+        <span class="transform-person">— Jake T., Competition Team</span>
+      </div>
+      <div class="transform-card fade-in">
+        <div class="transform-num">04</div>
+        <div class="transform-title">Mental Health Turnaround</div>
+        <p class="transform-story">After a difficult period with anxiety, Samia's GP recommended exercise. She joined our beginners class and calls it the single most transformative thing she's done for her mental health.</p>
+        <span class="transform-person">— Samia R., Beginner Boxing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Class Timetable</span>
+      <div class="green-line"></div>
+      <h2 class="section-title">CLASS <span>SCHEDULE</span></h2>
+      <p class="section-sub">Find a session that fits your week. New classes added regularly — check in with us for the latest timetable.</p>
+    </div>
+    <div class="schedule-table-wrap fade-in">
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Program</th>
+            <th>Level</th>
+            <th>Coach</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Monday</td><td><span class="time-badge">6:00 PM</span></td><td>Beginner Boxing</td><td>All Levels</td><td>Head Coach</td></tr>
+          <tr><td>Monday</td><td><span class="time-badge">7:30 PM</span></td><td>Adult Boxing</td><td>Intermediate+</td><td>Head Coach</td></tr>
+          <tr><td>Tuesday</td><td><span class="time-badge">4:30 PM</span></td><td>Kids Boxing</td><td>Ages 6–11</td><td>Youth Coach</td></tr>
+          <tr><td>Tuesday</td><td><span class="time-badge">6:00 PM</span></td><td>Fitness Boxing</td><td>All Levels</td><td>Head Coach</td></tr>
+          <tr><td>Wednesday</td><td><span class="time-badge">6:00 PM</span></td><td>Teen Boxing</td><td>Ages 12–17</td><td>Youth Coach</td></tr>
+          <tr><td>Wednesday</td><td><span class="time-badge">7:30 PM</span></td><td>Competition Team</td><td>Advanced</td><td>Head Coach</td></tr>
+          <tr><td>Thursday</td><td><span class="time-badge">4:30 PM</span></td><td>Kids Boxing</td><td>Ages 6–11</td><td>Youth Coach</td></tr>
+          <tr><td>Thursday</td><td><span class="time-badge">7:00 PM</span></td><td>Adult Boxing</td><td>All Levels</td><td>Head Coach</td></tr>
+          <tr><td>Friday</td><td><span class="time-badge">6:00 PM</span></td><td>Fitness Boxing</td><td>All Levels</td><td>Head Coach</td></tr>
+          <tr><td>Saturday</td><td><span class="time-badge">9:00 AM</span></td><td>Beginner Boxing</td><td>All Levels</td><td>Head Coach</td></tr>
+          <tr><td>Saturday</td><td><span class="time-badge">10:30 AM</span></td><td>Kids Boxing</td><td>Ages 6–11</td><td>Youth Coach</td></tr>
+          <tr><td>Saturday</td><td><span class="time-badge">12:00 PM</span></td><td>Competition Team</td><td>Advanced</td><td>Head Coach</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="schedule-cta-wrap fade-in">
+      <p style="color:var(--gray);margin-bottom:24px;font-size:15px">Ready to get started? Book your FREE trial session now.</p>
+      <a href="#free-trial" class="btn-primary">🥊 Book Your Free Trial</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Membership Plans</span>
+      <div class="green-line"></div>
+      <h2 class="section-title">MEMBERSHIP <span>OPTIONS</span></h2>
+      <p class="section-sub">Flexible memberships to fit your lifestyle and goals. Every plan starts with a free trial.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-in">
+        <div class="price-name">Beginner</div>
+        <div class="price-amount">£29</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> 2 classes per week</li>
+          <li><span class="check">✓</span> Beginner program access</li>
+          <li><span class="check">✓</span> Coaching support</li>
+          <li><span class="check">✓</span> Community access</li>
+          <li><span class="check">✓</span> Free trial session</li>
+        </ul>
+        <a href="#free-trial" class="btn-primary" style="width:100%;justify-content:center">Join Now</a>
+      </div>
+      <div class="price-card featured fade-in">
+        <div class="price-popular">Most Popular</div>
+        <div class="price-name">Unlimited</div>
+        <div class="price-amount">£49</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Unlimited classes</li>
+          <li><span class="check">✓</span> All programs access</li>
+          <li><span class="check">✓</span> Priority booking</li>
+          <li><span class="check">✓</span> Nutrition guidance</li>
+          <li><span class="check">✓</span> Free trial session</li>
+        </ul>
+        <a href="#free-trial" class="btn-primary" style="width:100%;justify-content:center">Join Now</a>
+      </div>
+      <div class="price-card fade-in">
+        <div class="price-name">Kids</div>
+        <div class="price-amount">£25</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> 2 kids sessions/week</li>
+          <li><span class="check">✓</span> Youth coaching team</li>
+          <li><span class="check">✓</span> Safe, fun environment</li>
+          <li><span class="check">✓</span> Progress reports</li>
+          <li><span class="check">✓</span> Free trial session</li>
+        </ul>
+        <a href="#free-trial" class="btn-primary" style="width:100%;justify-content:center">Join Now</a>
+      </div>
+      <div class="price-card fade-in">
+        <div class="price-name">Competition</div>
+        <div class="price-amount">£65</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Unlimited sessions</li>
+          <li><span class="check">✓</span> Competition preparation</li>
+          <li><span class="check">✓</span> Advanced sparring</li>
+          <li><span class="check">✓</span> Event support</li>
+          <li><span class="check">✓</span> Application required</li>
+        </ul>
+        <a href="#free-trial" class="btn-primary" style="width:100%;justify-content:center">Apply Now</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--gray);font-size:13px;margin-top:28px">All prices inclusive. No sign-up fees. Cancel anytime. Your first session is always FREE.</p>
+  </div>
+</section>
+
+<!-- FREE TRIAL FORM -->
+<section id="free-trial">
+  <div class="container">
+    <div class="trial-inner">
+      <div class="fade-in">
+        <span class="section-label">Get Started Today</span>
+        <div class="green-line"></div>
+        <h2 class="section-title">CLAIM YOUR<br><span>FREE TRIAL</span><br>SESSION</h2>
+        <p class="section-sub" style="margin-bottom:32px">No commitment. No pressure. Just come in, meet the team, and experience what Amir Khan Academy is all about.</p>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:12px;color:#D1D5DB;font-size:15px">
+            <span style="color:var(--green);font-size:18px">✓</span> 100% Free — No Hidden Costs
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;color:#D1D5DB;font-size:15px">
+            <span style="color:var(--green);font-size:18px">✓</span> All Levels & Ages Welcome
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;color:#D1D5DB;font-size:15px">
+            <span style="color:var(--green);font-size:18px">✓</span> No Equipment Needed
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;color:#D1D5DB;font-size:15px">
+            <span style="color:var(--green);font-size:18px">✓</span> No Obligation to Join
+          </div>
+        </div>
+        <div style="margin-top:40px;padding:24px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2)">
+          <p style="font-size:13px;color:var(--gray);margin-bottom:8px">Prefer to call us directly?</p>
+          <a href="tel:+441204535332" style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--green);text-decoration:none;letter-spacing:1px">+44 1204 535332</a>
+        </div>
+      </div>
+
+      <div class="trial-form-box fade-in">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;margin-bottom:28px">BOOK MY FREE TRIAL</h3>
+        <form id="trialForm" onsubmit="submitTrial(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+44 7700 000000" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Program Interest</label>
+            <select required>
+              <option value="" disabled selected>Select a program...</option>
+              <option>Kids Boxing (6–11)</option>
+              <option>Teen Boxing (12–17)</option>
+              <option>Beginner Boxing</option>
+              <option>Adult Boxing</option>
+              <option>Fitness Boxing</option>
+              <option>Competition Team</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Training Time</label>
+            <select>
+              <option value="" disabled selected>Select a preference...</option>
+              <option>Morning (before 12pm)</option>
+              <option>Afternoon (12pm–5pm)</option>
+              <option>Evening (after 5pm)</option>
+              <option>Weekend</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+          <button type="submit" class="trial-submit">🥊 Book My Free Trial</button>
+        </form>
+        <div class="success-msg" id="successMsg">
+          <h3>🎉 YOU'RE BOOKED IN!</h3>
+          <p>Thanks! We'll call you within 24 hours to confirm your free trial session.<br><br>Can't wait? Call us now: <strong style="color:var(--green)">+44 1204 535332</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD MAGNET -->
+<section id="lead-magnet">
+  <div class="container">
+    <div class="lead-inner fade-in">
+      <div>
+        <span class="section-label">Free Resource</span>
+        <div class="green-line"></div>
+        <h2 class="section-title" style="font-size:clamp(32px,4vw,52px)">NEW TO <span>BOXING?</span></h2>
+        <p class="section-sub">Get our free Beginner Boxing Guide — everything you need to know before your first session. What to wear, what to expect, and how to get the most from your training.</p>
+        <ul style="list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:10px">
+          <li style="font-size:14px;color:#D1D5DB;display:flex;align-items:center;gap:8px"><span style="color:var(--green)">📄</span> What to bring to your first session</li>
+          <li style="font-size:14px;color:#D1D5DB;display:flex;align-items:center;gap:8px"><span style="color:var(--green)">🥊</span> Basic boxing techniques explained</li>
+          <li style="font-size:14px;color:#D1D5DB;display:flex;align-items:center;gap:8px"><span style="color:var(--green)">💪</span> How to prepare your body for training</li>
+          <li style="font-size:14px;color:#D1D5DB;display:flex;align-items:center;gap:8px"><span style="color:var(--green)">🍎</span> Nutrition basics for boxing</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:24px">SEND ME THE FREE GUIDE</p>
+        <form onsubmit="submitGuide(event)" style="display:flex;flex-direction:column;gap:16px">
+          <input class="lead-input" type="text" placeholder="Your Name" required>
+          <input class="lead-input" type="email" placeholder="Your Email" required>
+          <input class="lead-input" type="tel" placeholder="Phone Number (optional)">
+          <button type="submit" class="btn-primary" style="justify-content:center">📩 Send Me the Guide</button>
+        </form>
+        <div id="guideSuccess" style="display:none;margin-top:16px;padding:16px;background:rgba(34,197,94,0.1);border:1px solid var(--green);font-size:14px;color:var(--green)">
+          ✓ Guide is on its way to your inbox!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Common Questions</span>
+      <div class="green-line"></div>
+      <h2 class="section-title">FREQUENTLY <span>ASKED</span></h2>
+    </div>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need any boxing experience to join?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Absolutely not. We welcome complete beginners and have classes designed specifically for people with zero experience. Our coaches are patient, encouraging, and will guide you step-by-step from day one.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What equipment do I need to bring?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>For your free trial, just bring comfortable athletic clothing and trainers. We provide gloves and all necessary equipment for beginners. Once you join, we can advise on your own equipment if needed — though it's never mandatory to purchase anything straight away.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are beginners genuinely welcome, or will I feel out of place?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>100% genuinely welcome. We were all beginners once. Our culture is built on encouragement and respect — you will never be judged or made to feel inferior. Many of our members had no fitness background at all when they started and are now some of our best athletes.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What age can kids start boxing?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>We accept kids from age 6 into our junior program. Sessions are age-appropriate, highly supervised, and focus on fun and development rather than competition. Teenagers aged 12–17 have their own dedicated teen program.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I book a trial session?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Simply fill in the free trial form on this page and we'll contact you within 24 hours to confirm your session. Alternatively, call us directly on +44 1204 535332 and we can book you in immediately over the phone.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How much does membership cost?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Memberships start from £25/month for kids and £29/month for adult beginners, up to £65/month for our full competition training package. There are no sign-up fees, no hidden costs, and you can cancel at any time. Your first session is always completely free.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Will I have to spar or fight?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Not unless you want to. Sparring is entirely optional and only introduced when you are completely ready and confident. Many of our members — especially fitness boxing participants — never spar at all and still get an incredible workout.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Find Us</span>
+      <div class="green-line"></div>
+      <h2 class="section-title">GET IN <span>TOUCH</span></h2>
+      <p class="section-sub">We'd love to hear from you. Drop in, give us a call, or send a message below.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item fade-in">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-val">Premier House, Prince St<br>Bolton, BL1 2NP<br>United Kingdom</div>
+          </div>
+        </div>
+        <div class="contact-item fade-in">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val"><a href="tel:+441204535332" style="color:var(--white);text-decoration:none">+44 1204 535332</a></div>
+          </div>
+        </div>
+        <div class="contact-item fade-in">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Opening Hours</div>
+            <div class="contact-val" style="font-size:13px">
+              <div class="hours-grid">
+                <div class="hour-row"><span class="day">Mon–Fri</span><span class="time">5PM–9PM</span></div>
+                <div class="hour-row"><span class="day">Saturday</span><span class="time">8AM–1PM</span></div>
+                <div class="hour-row"><span class="day">Sunday</span><span class="time">Closed</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Premier+House+Prince+St+Bolton+BL1+2NP" target="_blank" class="map-embed fade-in">
+          📍 Open in Google Maps →
+        </a>
+      </div>
+
+      <div class="contact-form fade-in">
+        <h3>Send an Enquiry</h3>
+        <form onsubmit="submitContact(event)">
+          <div class="form-row" style="margin-bottom:16px">
+            <div class="form-group" style="margin-bottom:0">
+              <label>Name</label>
+              <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label>Phone</label>
+              <input type="tel" placeholder="Your number">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="Your email" required>
+          </div>
+          <div class="form-group">
+            <label>Enquiry Type</label>
+            <select>
+              <option>General Enquiry</option>
+              <option>Membership</option>
+              <option>Kids Program</option>
+              <option>Free Trial Booking</option>
+              <option>Competition Team</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us a bit about yourself and what you're looking for..." required></textarea>
+          </div>
+          <button type="submit" class="trial-submit">Send Enquiry →</button>
+        </form>
+        <div id="contactSuccess" style="display:none;margin-top:16px;padding:16px;background:rgba(34,197,94,0.1);border:1px solid var(--green);font-size:14px;color:var(--green)">
+          ✓ Message received! We'll be in touch within 24 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA STRIP -->
+<div class="footer-cta-strip">
+  <p>READY TO START YOUR BOXING JOURNEY?</p>
+  <a href="#free-trial" class="btn-primary" style="font-size:16px">🥊 Claim Your Free Trial Session</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-badge" style="width:36px;height:36px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--black);clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);">AK</div>
+          AMIR KHAN ACADEMY
+        </div>
+        <p>Bolton's premier boxing and fitness academy. Training champions of all ages, all levels, since day one.</p>
+        <p style="font-size:13px;color:var(--gray)">📍 Premier House, Prince St, Bolton BL1 2NP</p>
+        <p style="font-size:13px;margin-top:6px"><a href="tel:+441204535332" style="color:var(--green);text-decoration:none">+44 1204 535332</a></p>
+      </div>
+      <div>
+        <div class="footer-h">Programs</div>
+        <ul class="footer-links">
+          <li><a href="#programs">Kids Boxing</a></li>
+          <li><a href="#programs">Teen Boxing</a></li>
+          <li><a href="#programs">Adult Boxing</a></li>
+          <li><a href="#programs">Beginner Boxing</a></li>
+          <li><a href="#programs">Fitness Boxing</a></li>
+          <li><a href="#programs">Competition Team</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Academy</div>
+        <ul class="footer-links">
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#schedule">Class Schedule</a></li>
+          <li><a href="#pricing">Membership</a></li>
+          <li><a href="#social-proof">Reviews</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Get Started</div>
+        <ul class="footer-links">
+          <li><a href="#free-trial">Free Trial Session</a></li>
+          <li><a href="#lead-magnet">Free Beginner Guide</a></li>
+          <li><a href="tel:+441204535332">Call Us Now</a></li>
+        </ul>
+        <div style="margin-top:28px">
+          <a href="#free-trial" class="btn-primary" style="font-size:13px;padding:12px 20px">Book Free Trial</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Amir Khan Academy. All rights reserved.</p>
+      <p>Premier House, Prince St, Bolton BL1 2NP | +44 1204 535332</p>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <p>🥊 Ready to train?</p>
+  <a href="#free-trial">Book Free Trial</a>
+  <a href="tel:+441204535332">Call Now</a>
+</div>
+
+<script>
+  // NAV scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    const cta = document.getElementById('stickyCta');
+    cta.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobile-menu');
+  ham.addEventListener('click', () => mob.classList.toggle('open'));
+  function closeMob() { mob.classList.remove('open'); }
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Form submissions
+  function submitTrial(e) {
+    e.preventDefault();
+    document.getElementById('trialForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+  function submitGuide(e) {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.getElementById('guideSuccess').style.display = 'block';
+  }
+  function submitContact(e) {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.getElementById('contactSuccess').style.display = 'block';
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
